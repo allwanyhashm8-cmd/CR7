@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>كرستيانو</title>
+  <meta name="application-name" content="كرستيانو">
+  <meta name="apple-mobile-web-app-title" content="كرستيانو">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#7f1d1d">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23991b1b'/%3E%3Cstop offset='100%25' stop-color='%230a0a0a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23g)'/%3E%3Crect x='24' y='24' width='464' height='464' rx='96' fill='none' stroke='%23d4af37' stroke-width='14'/%3E%3Ctext x='256' y='255' font-family='Arial, sans-serif' font-weight='900' font-size='170' fill='%23d4af37' text-anchor='middle' dominant-baseline='middle'%3ECR7%3C/text%3E%3Ctext x='256' y='390' font-family='Arial, sans-serif' font-weight='700' font-size='44' fill='%23ffffff' text-anchor='middle'%3E%D9%83%D8%B1%D8%B3%D8%AA%D9%8A%D8%A7%D9%86%D9%88%3C/text%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23991b1b'/%3E%3Cstop offset='100%25' stop-color='%230a0a0a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23g)'/%3E%3Crect x='24' y='24' width='464' height='464' rx='96' fill='none' stroke='%23d4af37' stroke-width='14'/%3E%3Ctext x='256' y='255' font-family='Arial, sans-serif' font-weight='900' font-size='170' fill='%23d4af37' text-anchor='middle' dominant-baseline='middle'%3ECR7%3C/text%3E%3Ctext x='256' y='390' font-family='Arial, sans-serif' font-weight='700' font-size='44' fill='%23ffffff' text-anchor='middle'%3E%D9%83%D8%B1%D8%B3%D8%AA%D9%8A%D8%A7%D9%86%D9%88%3C/text%3E%3C/svg%3E">
+  <style>
+    :root {
+      --red-main: #b91c1c;
+      --red-dark: #450a0a;
+      --red-glow: rgba(185, 28, 28, 0.45);
+      --gold: #d4af37;
+      --gold-bright: #f5d061;
+      --gold-dim: rgba(212, 175, 55, 0.25);
+      --bg-black: #050505;
+      --glass: rgba(18, 12, 12, 0.62);
+      --glass-border: rgba(212, 175, 55, 0.24);
+      --text: #ffffff;
+      --text-muted: rgba(255, 255, 255, 0.65);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      width: 100%; height: 100%; background-color: var(--bg-black); color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
+      overflow: hidden; user-select: none;
+    }
+    button, input, textarea { font-family: inherit; color: inherit; }
+    button { cursor: pointer; border: none; background: none; }
+    button:active { transform: scale(0.93); }
+    .app-bg {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background:
+        radial-gradient(circle at 50% 15%, rgba(185, 28, 28, 0.32), transparent 55%),
+        radial-gradient(circle at 80% 85%, rgba(212, 175, 55, 0.14), transparent 45%),
+        linear-gradient(180deg, #1a0404 0%, #050505 45%, #090303 100%);
+    }
+    @keyframes splashAutoHide {
+      0%, 75% { opacity: 1; visibility: visible; }
+      100% { opacity: 0; visibility: hidden; pointer-events: none; }
+    }
+    #splashScreen {
+      position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      background: radial-gradient(circle at 50% 35%, #7f1d1d 0%, #1c0505 50%, #000000 100%);
+      animation: splashAutoHide 1.2s ease forwards;
+    }
+    #splashScreen.hidden-splash { display: none !important; }
+    .splash-badge {
+      width: 118px; height: 118px; border-radius: 999px; display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(145deg, #991b1b, #2a0404); border: 3px solid var(--gold);
+      box-shadow: 0 0 40px var(--red-glow), 0 0 18px rgba(212, 175, 55, 0.35); margin-bottom: 18px;
+    }
+    .splash-title { font-size: 30px; font-weight: 800; letter-spacing: 1px; color: #fff; margin-bottom: 4px; }
+    .splash-sub { font-size: 12px; font-weight: 700; color: var(--gold); letter-spacing: 2px; }
+    .splash-hint { margin-top: 26px; font-size: 11px; color: rgba(255, 255, 255, 0.55); }
+    .glass { background: var(--glass); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.14); }
+    .glass-gold { background: var(--glass); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid var(--glass-border); }
+    #topBar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 30; padding: 12px 12px 16px;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0) 100%);
+      display: flex; flex-direction: column; gap: 10px; transition: opacity 0.25s ease;
+    }
+    .top-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .brand { display: flex; align-items: center; gap: 8px; }
+    .brand-avatar {
+      width: 38px; height: 38px; border-radius: 999px; background: linear-gradient(135deg, #b91c1c, #450a0a);
+      border: 2px solid var(--gold); display: flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 900; color: var(--gold); flex-shrink: 0;
+    }
+    .brand-name { font-size: 15px; font-weight: 800; color: #fff; line-height: 1.1; }
+    .brand-tag { font-size: 10px; color: var(--gold); font-weight: 700; }
+    #videoCounter { padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; color: #fff; }
+    .top-actions { display: flex; align-items: center; gap: 6px; }
+    .icon-btn { width: 36px; height: 36px; border-radius: 999px; display: flex; align-items: center; justify-content: center; color: #fff; }
+    .icon-btn svg { width: 18px; height: 18px; }
+    .icon-btn.gold { color: var(--gold); }
+    #categoryTabs { display: flex; align-items: center; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+    #categoryTabs::-webkit-scrollbar { display: none; }
+    .cat-tab {
+      padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap;
+      color: rgba(255, 255, 255, 0.85); background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .cat-tab.active {
+      background: linear-gradient(135deg, var(--gold), #b88a1e); color: #000;
+      border-color: var(--gold-bright); box-shadow: 0 2px 12px rgba(212, 175, 55, 0.35);
+    }
+    #feedContainer {
+      position: relative; z-index: 10; width: 100%; height: 100dvh; overflow-y: scroll;
+      scroll-snap-type: y mandatory; overscroll-behavior-y: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+    }
+    #feedContainer::-webkit-scrollbar { display: none; }
+    .video-slide {
+      position: relative; width: 100%; height: 100dvh; scroll-snap-align: start; scroll-snap-stop: always;
+      background: #000; display: flex; align-items: center; justify-content: center; overflow: hidden;
+    }
+    .video-slide video { width: 100%; height: 100%; object-fit: contain; background: #000; }
+    #emptyState {
+      position: fixed; inset: 0; z-index: 20; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; padding: 96px 24px 32px; text-align: center;
+    }
+    .empty-card {
+      width: 100%; max-width: 340px;
+      background: linear-gradient(180deg, rgba(127, 29, 29, 0.28) 0%, rgba(15, 10, 10, 0.88) 100%);
+      border: 1px solid var(--glass-border); border-radius: 28px; padding: 28px 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55); backdrop-filter: blur(12px);
+    }
+    .jersey-wrap { width: 140px; height: 140px; margin: 0 auto 16px; display: flex; align-items: center; justify-content: center; }
+    .empty-title { font-size: 24px; font-weight: 900; color: #fff; margin-bottom: 6px; }
+    .empty-sub { font-size: 12px; font-weight: 700; color: var(--gold); letter-spacing: 1px; margin-bottom: 12px; }
+    .empty-desc { font-size: 13px; line-height: 1.6; color: var(--text-muted); margin-bottom: 22px; }
+    .btn-primary {
+      width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 14px 20px; border-radius: 16px; font-size: 15px; font-weight: 800; color: #000;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold)); box-shadow: 0 6px 20px rgba(212, 175, 55, 0.35);
+    }
+    .btn-red { background: linear-gradient(135deg, #dc2626, #991b1b); color: #fff; box-shadow: 0 6px 20px rgba(185, 28, 28, 0.4); }
+    .storage-badge { margin-top: 14px; font-size: 11px; color: rgba(255, 255, 255, 0.5); }
+    .gradient-bottom {
+      position: absolute; left: 0; right: 0; bottom: 0; height: 200px;
+      background: linear-gradient(0deg, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.45) 55%, rgba(0, 0, 0, 0) 100%);
+      pointer-events: none; z-index: 12;
+    }
+    .info-box {
+      position: absolute; bottom: 36px; right: 14px; left: 78px; z-index: 20;
+      display: flex; flex-direction: column; align-items: flex-start; gap: 6px; transition: opacity 0.25s ease;
+    }
+    .meta-row { display: flex; align-items: center; gap: 8px; font-size: 11px; color: rgba(255, 255, 255, 0.78); }
+    .cat-badge {
+      padding: 2px 10px; border-radius: 999px; background: rgba(185, 28, 28, 0.55);
+      border: 1px solid rgba(212, 175, 55, 0.6); color: var(--gold-bright); font-size: 10px; font-weight: 800;
+    }
+    .caption-btn { text-align: right; max-width: 100%; font-size: 15px; font-weight: 700; color: #fff; line-height: 1.4; }
+    .actions-col {
+      position: absolute; bottom: 42px; left: 12px; z-index: 20;
+      display: flex; flex-direction: column; align-items: center; gap: 12px; transition: opacity 0.25s ease;
+    }
+    .action-item { display: flex; flex-direction: column; align-items: center; gap: 3px; color: #fff; }
+    .action-circle { width: 44px; height: 44px; border-radius: 999px; display: flex; align-items: center; justify-content: center; }
+    .action-circle svg { width: 22px; height: 22px; }
+    .action-label { font-size: 10px; font-weight: 700; }
+    .action-circle.liked { color: #f43f5e; border-color: rgba(244, 63, 94, 0.6); }
+    .action-circle.fav { color: #fbbf24; border-color: rgba(251, 191, 36, 0.6); }
+    .action-circle.gold-bg { background: linear-gradient(135deg, var(--gold-bright), var(--gold)); color: #000; border: none; }
+    .progress-wrap { position: absolute; left: 12px; right: 12px; bottom: 6px; z-index: 25; display: flex; align-items: center; }
+    input[type="range"].video-progress { -webkit-appearance: none; appearance: none; width: 100%; height: 24px; background: transparent; cursor: pointer; }
+    input[type="range"].video-progress::-webkit-slider-runnable-track { width: 100%; height: 3px; border-radius: 999px; background: rgba(255, 255, 255, 0.3); }
+    input[type="range"].video-progress::-webkit-slider-thumb {
+      -webkit-appearance: none; appearance: none; width: 12px; height: 12px; border-radius: 999px;
+      background: var(--gold-bright); margin-top: -4.5px;
+    }
+    body.clean-mode #topBar, body.clean-mode .info-box, body.clean-mode .actions-col, body.clean-mode .progress-wrap { opacity: 0; pointer-events: none; }
+    #exitCleanModeBtn {
+      position: fixed; top: 16px; left: 16px; z-index: 40; display: none; align-items: center; gap: 6px;
+      padding: 8px 14px; border-radius: 999px; font-size: 12px; font-weight: 800; color: var(--gold);
+    }
+    body.clean-mode #exitCleanModeBtn { display: flex; }
+    #holdSpeedBadge {
+      position: fixed; top: 76px; left: 50%; transform: translateX(-50%); z-index: 45; display: none;
+      align-items: center; gap: 6px; padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 800; color: var(--gold-bright);
+    }
+    #holdSpeedBadge.show { display: flex; }
+    .center-flash { position: absolute; inset: 0; z-index: 22; display: none; align-items: center; justify-content: center; pointer-events: none; }
+    .center-flash.show { display: flex; }
+    @keyframes heartBurst {
+      0% { transform: scale(0.35); opacity: 0; }
+      45% { transform: scale(1.2); opacity: 1; }
+      100% { transform: scale(1.45); opacity: 0; }
+    }
+    .heart-anim { animation: heartBurst 0.65s ease-out forwards; }
+    .modal-overlay {
+      position: fixed; inset: 0; z-index: 60; display: none; align-items: flex-end; justify-content: center;
+      padding: 16px; background: rgba(0, 0, 0, 0.78); backdrop-filter: blur(8px);
+    }
+    .modal-overlay.show { display: flex; }
+    .modal-overlay.center { align-items: center; }
+    .modal-box {
+      width: 100%; max-width: 420px; background: #140c0c; border: 1px solid var(--glass-border);
+      border-radius: 26px; padding: 20px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+    }
+    .modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .modal-title { font-size: 17px; font-weight: 800; color: var(--gold); }
+    .field-label { display: block; font-size: 12px; color: var(--text-muted); margin-bottom: 6px; }
+    .text-input, .text-area {
+      width: 100%; background: rgba(0, 0, 0, 0.55); border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 14px; padding: 12px; font-size: 14px; color: #fff; outline: none; margin-bottom: 14px;
+    }
+    .cat-picker-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 16px; }
+    .modal-btn-row { display: flex; gap: 10px; }
+    .btn-modal { flex: 1; padding: 12px; border-radius: 14px; font-size: 14px; font-weight: 800; text-align: center; }
+    .btn-gold { background: var(--gold); color: #000; }
+    .btn-ghost { background: rgba(255, 255, 255, 0.1); color: #fff; }
+    .btn-danger { background: #dc2626; color: #fff; }
+    #searchResultsList { max-height: 55dvh; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+    .search-item {
+      width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 12px; border-radius: 16px; background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.1); text-align: right;
+    }
+    .search-item-title { font-size: 14px; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .search-item-meta { font-size: 11px; color: var(--text-muted); margin-top: 3px; }
+    .setting-card { background: rgba(0, 0, 0, 0.45); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 16px; padding: 14px; margin-bottom: 12px; }
+    .setting-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .toggle-btn { width: 48px; height: 26px; border-radius: 999px; background: #3f3f46; padding: 3px; display: flex; align-items: center; flex-shrink: 0; }
+    .toggle-btn.on { background: var(--gold); }
+    .toggle-knob { width: 20px; height: 20px; border-radius: 999px; background: #fff; transition: transform 0.2s ease; }
+    .toggle-btn.on .toggle-knob { transform: translateX(-22px); }
+    .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 8px; }
+    .stat-box { background: rgba(255, 255, 255, 0.05); border-radius: 12px; padding: 10px; text-align: center; }
+    .stat-num { font-size: 20px; font-weight: 900; color: var(--gold-bright); }
+    .stat-label { font-size: 11px; color: var(--text-muted); }
+    #toast {
+      position: fixed; bottom: 48px; left: 50%; transform: translate(-50%, 16px); z-index: 80;
+      padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 700; color: #fff;
+      background: rgba(15, 10, 10, 0.92); border: 1px solid var(--gold); opacity: 0; pointer-events: none; transition: all 0.25s ease;
+    }
+    #toast.show { opacity: 1; transform: translate(-50%, 0); }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="app-bg"></div>
+
+  <div id="splashScreen" onclick="hideSplashScreen()">
+    <div class="splash-badge">
+      <svg width="78" height="78" viewBox="0 0 120 120" fill="none">
+        <path d="M35 22 L48 16 L72 16 L85 22 L106 38 L95 56 L82 48 L82 104 L38 104 L38 48 L25 56 L14 38 Z" fill="#b91c1c" stroke="#d4af37" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M48 16 Q60 32 72 16" stroke="#d4af37" stroke-width="4" fill="none"/>
+        <text x="60" y="76" font-family="Arial, sans-serif" font-weight="900" font-size="42" fill="#f5d061" text-anchor="middle">7</text>
+      </svg>
+    </div>
+    <h1 class="splash-title">كرستيانو</h1>
+    <p class="splash-sub">CR7 • MANCHESTER UNITED</p>
+    <p class="splash-hint">المس الشاشة للتخطي</p>
+  </div>
+
+  <input type="file" id="videoInput" accept="video/*" multiple class="hidden">
+
+  <button id="exitCleanModeBtn" class="glass-gold">
+    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+      <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+    </svg>
+    إظهار الأزرار
+  </button>
+
+  <div id="holdSpeedBadge" class="glass-gold">
+    <span>2x</span>
+    <span>تسريع مؤقت</span>
+  </div>
+
+  <header id="topBar">
+    <div class="top-row">
+      <div class="brand">
+        <div class="brand-avatar">CR7</div>
+        <div>
+          <div class="brand-name">كرستيانو</div>
+          <div class="brand-tag">معرض الفيديوهات</div>
+        </div>
+        <div id="videoCounter" class="glass hidden">0 / 0</div>
+      </div>
+      <div class="top-actions">
+        <button id="openSearchBtn" class="icon-btn glass" title="البحث">
+          <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+          </svg>
+        </button>
+        <button id="cleanModeBtn" class="icon-btn glass" title="الرؤية الصافية">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M3 3l18 18"/>
+          </svg>
+        </button>
+        <button id="globalMuteBtn" class="icon-btn glass" title="الصوت">
+          <svg id="globalMuteIcon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"/>
+          </svg>
+        </button>
+        <button id="shuffleBtn" class="icon-btn glass" title="خلط عشوائي">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>
+          </svg>
+        </button>
+        <button id="openSettingsBtn" class="icon-btn glass gold" title="الإعدادات">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15a3 3 0 100-6 3 3 0 000 6z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div id="categoryTabs"></div>
+  </header>
+
+  <main id="feedContainer"></main>
+
+  <section id="emptyState">
+    <div class="empty-card">
+      <div class="jersey-wrap">
+        <svg width="136" height="136" viewBox="0 0 120 120" fill="none">
+          <path d="M34 20 L48 14 L72 14 L86 20 L108 38 L96 58 L82 48 L82 106 L38 106 L38 48 L24 58 L12 38 Z" fill="#b91c1c" stroke="#d4af37" stroke-width="3.5" stroke-linejoin="round"/>
+          <path d="M48 14 Q60 32 72 14" stroke="#f5d061" stroke-width="4" fill="none"/>
+          <text x="60" y="42" font-family="Arial, sans-serif" font-weight="800" font-size="11" fill="#ffffff" text-anchor="middle" letter-spacing="2">RONALDO</text>
+          <text x="60" y="84" font-family="Arial, sans-serif" font-weight="900" font-size="46" fill="#f5d061" text-anchor="middle">7</text>
+        </svg>
+      </div>
+      <h2 id="emptyTitle" class="empty-title">تطبيق كرستيانو</h2>
+      <p class="empty-sub">CR7 • MANCHESTER UNITED</p>
+      <p id="emptyDesc" class="empty-desc">أضف فيديوهاتك من معرض الهاتف واستمتع بتصفحها بسلاسة تامة بأسلوب تيك توك وبدون إنترنت.</p>
+      <button id="emptyAddBtn" class="btn-primary">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+        </svg>
+        إضافة أول فيديو من المعرض
+      </button>
+      <p id="storageModeText" class="storage-badge">جاري فحص التخزين المحلي...</p>
+    </div>
+  </section>
+
+  <div id="captionModal" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title">تعديل تفاصيل الفيديو</h3>
+        <button id="cancelCaptionBtn" class="icon-btn glass">✕</button>
+      </div>
+      <label class="field-label">الوصف / العنوان</label>
+      <textarea id="captionInput" rows="3" class="text-area" placeholder="اكتب وصفاً لهذا الفيديو..."></textarea>
+      <label class="field-label">التصنيف</label>
+      <div id="modalCategoryPicker" class="cat-picker-grid"></div>
+      <div class="modal-btn-row">
+        <button id="saveCaptionBtn" class="btn-modal btn-gold">حفظ</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="searchModal" class="modal-overlay center">
+    <div class="modal-box" style="max-height: 85dvh; display: flex; flex-direction: column;">
+      <div class="modal-header">
+        <h3 class="modal-title">البحث وقائمة الفيديوهات</h3>
+        <button id="closeSearchBtn" class="icon-btn glass">✕</button>
+      </div>
+      <input id="searchInput" type="text" class="text-input" placeholder="ابحث بالوصف أو اسم الملف...">
+      <div id="searchResultsList"></div>
+    </div>
+  </div>
+
+  <div id="settingsModal" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title">إعدادات كرستيانو</h3>
+        <button id="closeSettingsBtn" class="icon-btn glass">✕</button>
+      </div>
+      <div class="setting-card">
+        <div class="setting-row" style="margin-bottom: 12px;">
+          <div>
+            <div style="font-size: 14px; font-weight: 700;">التمرير التلقائي</div>
+            <div style="font-size: 11px; color: var(--text-muted);">الانتقال للفيديو التالي عند الانتهاء</div>
+          </div>
+          <button id="autoScrollToggle" class="toggle-btn"><span class="toggle-knob"></span></button>
+        </div>
+        <div class="setting-row">
+          <div>
+            <div style="font-size: 14px; font-weight: 700;">سرعة التشغيل</div>
+            <div style="font-size: 11px; color: var(--text-muted);">اضغط مطولاً على الفيديو للـ 2x</div>
+          </div>
+          <button id="settingsSpeedBtn" class="cat-tab active">1x</button>
+        </div>
+      </div>
+      <div class="setting-card">
+        <div style="font-size: 12px; font-weight: 800; color: var(--gold);">حالة التخزين المحلي</div>
+        <div id="settingsStorageMode" style="font-size: 11px; color: var(--text-muted); margin-top: 2px;">IndexedDB</div>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div id="storageCountText" class="stat-num">0</div>
+            <div class="stat-label">فيديو محفوظ</div>
+          </div>
+          <div class="stat-box">
+            <div id="storageSizeText" class="stat-num">0 MB</div>
+            <div class="stat-label">المساحة التقريبية</div>
+          </div>
+        </div>
+      </div>
+      <button id="settingsAddVideoBtn" class="btn-primary btn-red">+ إضافة فيديوهات جديدة</button>
+    </div>
+  </div>
+
+  <div id="deleteModal" class="modal-overlay center">
+    <div class="modal-box" style="max-width: 310px; text-align: center;">
+      <h3 class="modal-title" style="color: #f87171; margin-bottom: 8px;">حذف الفيديو؟</h3>
+      <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 18px;">سيتم حذف الفيديو من التطبيق فقط ولن يُحذف من معرض هاتفك.</p>
+      <div class="modal-btn-row">
+        <button id="confirmDeleteBtn" class="btn-modal btn-danger">حذف</button>
+        <button id="cancelDeleteBtn" class="btn-modal btn-ghost">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+
+  <script>
+    function hideSplashScreen() {
+      const splash = document.getElementById('splashScreen');
+      if (splash) splash.classList.add('hidden-splash');
+    }
+    setTimeout(hideSplashScreen, 1250);
+
+    const DB_NAME = 'CR7VideoGalleryDB';
+    const DB_VERSION = 1;
+    const STORE_NAME = 'videos';
+    const SPEED_STEPS = [0.5, 1, 1.5, 2];
+    const CATEGORIES = [
+      { id: 'all', label: 'الكل' },
+      { id: 'favorites', label: 'المفضلة' },
+      { id: 'goals', label: 'أهداف' },
+      { id: 'skills', label: 'مهارات' },
+      { id: 'clips', label: 'لقطات' },
+      { id: 'other', label: 'أخرى' }
+    ];
+
+    let db = null, useMemoryFallback = false, memoryNextId = 1;
+    let allVideos = [], displayedVideos = [], currentFilter = 'all';
+    let isMuted = false, autoScrollEnabled = false, currentSpeedIndex = 1, currentPlaybackRate = 1;
+    let activeVideoIdForModal = null, selectedModalCategory = 'goals';
+    let activeObjectURLs = [], slideObserver = null, toastTimer = null;
+
+    const feedContainer = document.getElementById('feedContainer');
+    const emptyState = document.getElementById('emptyState');
+    const emptyTitle = document.getElementById('emptyTitle');
+    const emptyDesc = document.getElementById('emptyDesc');
+    const emptyAddBtn = document.getElementById('emptyAddBtn');
+    const storageModeText = document.getElementById('storageModeText');
+    const videoInput = document.getElementById('videoInput');
+    const categoryTabs = document.getElementById('categoryTabs');
+    const videoCounter = document.getElementById('videoCounter');
+    const globalMuteBtn = document.getElementById('globalMuteBtn');
+    const globalMuteIcon = document.getElementById('globalMuteIcon');
+    const shuffleBtn = document.getElementById('shuffleBtn');
+    const cleanModeBtn = document.getElementById('cleanModeBtn');
+    const exitCleanModeBtn = document.getElementById('exitCleanModeBtn');
+    const holdSpeedBadge = document.getElementById('holdSpeedBadge');
+    const toastEl = document.getElementById('toast');
+    const captionModal = document.getElementById('captionModal');
+    const captionInput = document.getElementById('captionInput');
+    const modalCategoryPicker = document.getElementById('modalCategoryPicker');
+    const saveCaptionBtn = document.getElementById('saveCaptionBtn');
+    const cancelCaptionBtn = document.getElementById('cancelCaptionBtn');
+    const searchModal = document.getElementById('searchModal');
+    const openSearchBtn = document.getElementById('openSearchBtn');
+    const closeSearchBtn = document.getElementById('closeSearchBtn');
+    const searchInput = document.getElementById('searchInput');
+    const searchResultsList = document.getElementById('searchResultsList');
+    const settingsModal = document.getElementById('settingsModal');
+    const openSettingsBtn = document.getElementById('openSettingsBtn');
+    const closeSettingsBtn = document.getElementById('closeSettingsBtn');
+    const autoScrollToggle = document.getElementById('autoScrollToggle');
+    const settingsSpeedBtn = document.getElementById('settingsSpeedBtn');
+    const settingsStorageMode = document.getElementById('settingsStorageMode');
+    const storageCountText = document.getElementById('storageCountText');
+    const storageSizeText = document.getElementById('storageSizeText');
+    const settingsAddVideoBtn = document.getElementById('settingsAddVideoBtn');
+    const deleteModal = document.getElementById('deleteModal');
+    const confirmDeleteBtn = document.getElementById('confirmDeleteBtn');
+    const cancelDeleteBtn = document.getElementById('cancelDeleteBtn');
+
+    function getCategoryLabel(id) {
+      const c = CATEGORIES.find(item => item.id === id);
+      return c ? c.label : 'أخرى';
+    }
+    function escapeHTML(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+    }
+    function formatTime(sec) {
+      if (!isFinite(sec) || sec < 0) return '0:00';
+      const m = Math.floor(sec / 60), s = Math.floor(sec % 60);
+      return `${m}:${s.toString().padStart(2, '0')}`;
+    }
+
+    function openDatabase() {
+      return new Promise((resolve) => {
+        try {
+          if (!window.indexedDB) { useMemoryFallback = true; resolve(null); return; }
+          const request = indexedDB.open(DB_NAME, DB_VERSION);
+          request.onupgradeneeded = (e) => {
+            const database = e.target.result;
+            if (!database.objectStoreNames.contains(STORE_NAME)) {
+              database.createObjectStore(STORE_NAME, { keyPath: 'id', autoIncrement: true });
+            }
+          };
+          request.onsuccess = (e) => { db = e.target.result; useMemoryFallback = false; resolve(db); };
+          request.onerror = () => { useMemoryFallback = true; resolve(null); };
+        } catch (err) { useMemoryFallback = true; resolve(null); }
+      });
+    }
+
+    function loadVideosFromStorage() {
+      return new Promise((resolve) => {
+        if (useMemoryFallback || !db) { resolve([...allVideos]); return; }
+        try {
+          const tx = db.transaction(STORE_NAME, 'readonly');
+          const req = tx.objectStore(STORE_NAME).getAll();
+          req.onsuccess = () => resolve(req.result || []);
+          req.onerror = () => resolve([]);
+        } catch (e) { useMemoryFallback = true; resolve([...allVideos]); }
+      });
+    }
+
+    function saveVideoRecord(record) {
+      return new Promise((resolve) => {
+        if (useMemoryFallback || !db) { resolve(memoryNextId++); return; }
+        try {
+          const tx = db.transaction(STORE_NAME, 'readwrite');
+          const req = tx.objectStore(STORE_NAME).add(record);
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => { useMemoryFallback = true; resolve(memoryNextId++); };
+        } catch (e) { useMemoryFallback = true; resolve(memoryNextId++); }
+      });
+    }
+
+    function updateVideoRecord(record) {
+      return new Promise((resolve) => {
+        if (useMemoryFallback || !db) { resolve(); return; }
+        try {
+          const tx = db.transaction(STORE_NAME, 'readwrite');
+          tx.objectStore(STORE_NAME).put(record);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => resolve();
+        } catch (e) { resolve(); }
+      });
+    }
+
+    function deleteVideoRecord(id) {
+      return new Promise((resolve) => {
+        if (useMemoryFallback || !db) { resolve(); return; }
+        try {
+          const tx = db.transaction(STORE_NAME, 'readwrite');
+          tx.objectStore(STORE_NAME).delete(id);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => resolve();
+        } catch (e) { resolve(); }
+      });
+    }
+
+    function updateStorageBadgeUI() {
+      const label = useMemoryFallback ? 'وضع المعاينة: تخزين مؤقت' : 'تخزين محلي دائم بدون إنترنت (IndexedDB)';
+      storageModeText.textContent = label;
+      settingsStorageMode.textContent = label;
+      storageCountText.textContent = allVideos.length;
+      const totalBytes = allVideos.reduce((acc, v) => acc + (v.blob ? v.blob.size : 0), 0);
+      storageSizeText.textContent = (totalBytes / (1024 * 1024)).toFixed(1) + ' MB';
+    }
+
+    function renderCategoryTabs() {
+      categoryTabs.innerHTML = '';
+      CATEGORIES.forEach(cat => {
+        const btn = document.createElement('button');
+        btn.className = 'cat-tab' + (currentFilter === cat.id ? ' active' : '');
+        btn.textContent = cat.label;
+        btn.onclick = () => { currentFilter = cat.id; renderCategoryTabs(); applyFilterAndRender(false); };
+        categoryTabs.appendChild(btn);
+      });
+    }
+
+    function applyFilterAndRender(shuffle) {
+      if (currentFilter === 'all') displayedVideos = [...allVideos];
+      else if (currentFilter === 'favorites') displayedVideos = allVideos.filter(v => v.favorite);
+      else displayedVideos = allVideos.filter(v => (v.category || 'other') === currentFilter);
+
+      if (shuffle && displayedVideos.length > 1) {
+        for (let i = displayedVideos.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [displayedVideos[i], displayedVideos[j]] = [displayedVideos[j], displayedVideos[i]];
+        }
+        showToast('تم خلط الفيديوهات عشوائياً');
+      }
+      renderFeed();
+    }
+
+    function cleanupFeed() {
+      if (slideObserver) { slideObserver.disconnect(); slideObserver = null; }
+      feedContainer.querySelectorAll('video').forEach(v => { v.pause(); v.removeAttribute('src'); v.load(); });
+      activeObjectURLs.forEach(u => { try { URL.revokeObjectURL(u); } catch (e) {} });
+      activeObjectURLs = [];
+    }
+
+    function renderFeed() {
+      cleanupFeed();
+      feedContainer.innerHTML = '';
+      if (displayedVideos.length === 0) {
+        emptyState.classList.remove('hidden');
+        videoCounter.classList.add('hidden');
+        if (allVideos.length > 0 && currentFilter !== 'all') {
+          emptyTitle.textContent = `لا توجد فيديوهات في "${getCategoryLabel(currentFilter)}"`;
+          emptyDesc.textContent = 'يمكنك عرض كل الفيديوهات أو إضافة فيديو جديد.';
+          emptyAddBtn.textContent = 'عرض كل الفيديوهات';
+          emptyAddBtn.onclick = () => { currentFilter = 'all'; renderCategoryTabs(); applyFilterAndRender(false); };
+        } else {
+          emptyTitle.textContent = 'تطبيق كرستيانو';
+          emptyDesc.textContent = 'أضف فيديوهاتك من معرض الهاتف واستمتع بتصفحها بسلاسة تامة بأسلوب تيك توك وبدون إنترنت.';
+          emptyAddBtn.textContent = '+ إضافة أول فيديو من المعرض';
+          emptyAddBtn.onclick = () => videoInput.click();
+        }
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      videoCounter.classList.remove('hidden');
+      videoCounter.textContent = `1 / ${displayedVideos.length}`;
+
+      displayedVideos.forEach((videoData, index) => {
+        const url = URL.createObjectURL(videoData.blob);
+        activeObjectURLs.push(url);
+
+        const slide = document.createElement('div');
+        slide.className = 'video-slide';
+        slide.dataset.id = videoData.id;
+        slide.dataset.index = index;
+
+        const vid = document.createElement('video');
+        vid.src = url;
+        vid.playsInline = true;
+        vid.loop = !autoScrollEnabled;
+        vid.muted = isMuted;
+        vid.playbackRate = currentPlaybackRate;
+
+        const flash = document.createElement('div');
+        flash.className = 'center-flash';
+        flash.innerHTML = `<svg width="84" height="84" viewBox="0 0 24 24" fill="#f43f5e"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`;
+
+        let tapTimer = null, holdTimer = null, isHolding = false;
+        vid.addEventListener('pointerdown', () => {
+          holdTimer = setTimeout(() => {
+            isHolding = true;
+            vid.playbackRate = 2.0;
+            holdSpeedBadge.classList.add('show');
+          }, 350);
+        });
+        const endPress = () => {
+          clearTimeout(holdTimer);
+          if (isHolding) {
+            isHolding = false;
+            vid.playbackRate = currentPlaybackRate;
+            holdSpeedBadge.classList.remove('show');
+          }
+        };
+        vid.addEventListener('pointerup', endPress);
+        vid.addEventListener('pointercancel', endPress);
+
+        vid.addEventListener('click', () => {
+          if (isHolding) return;
+          if (tapTimer) {
+            clearTimeout(tapTimer);
+            tapTimer = null;
+            videoData.liked = true;
+            updateVideoRecord(videoData);
+            likeCircle.classList.add('liked');
+            flash.classList.add('show');
+            flash.firstChild.classList.add('heart-anim');
+            setTimeout(() => { flash.classList.remove('show'); flash.firstChild.classList.remove('heart-anim'); }, 650);
+          } else {
+            tapTimer = setTimeout(() => {
+              tapTimer = null;
+              if (vid.paused) vid.play(); else vid.pause();
+            }, 240);
+          }
+        });
+
+        vid.addEventListener('ended', () => {
+          if (autoScrollEnabled && index + 1 < displayedVideos.length) {
+            feedContainer.children[index + 1].scrollIntoView({ behavior: 'smooth' });
+          }
+        });
+
+        const grad = document.createElement('div');
+        grad.className = 'gradient-bottom';
+
+        const infoBox = document.createElement('div');
+        infoBox.className = 'info-box';
+        infoBox.innerHTML = `
+          <div class="meta-row">
+            <span class="cat-badge">${escapeHTML(getCategoryLabel(videoData.category))}</span>
+            <span class="time-display">0:00 / 0:00</span>
+          </div>
+          <button class="caption-btn">${escapeHTML(videoData.caption || videoData.name || 'فيديو بدون وصف')}</button>
+        `;
+        infoBox.querySelector('.caption-btn').onclick = () => openCaptionModal(videoData);
+
+        const actionsCol = document.createElement('div');
+        actionsCol.className = 'actions-col';
+
+        const likeBtn = document.createElement('button');
+        likeBtn.className = 'action-item';
+        likeBtn.innerHTML = `<div class="action-circle glass ${videoData.liked ? 'liked' : ''}"><svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></div><span class="action-label">إعجاب</span>`;
+        const likeCircle = likeBtn.querySelector('.action-circle');
+        likeBtn.onclick = () => {
+          videoData.liked = !videoData.liked;
+          likeCircle.classList.toggle('liked', videoData.liked);
+          updateVideoRecord(videoData);
+        };
+
+        const favBtn = document.createElement('button');
+        favBtn.className = 'action-item';
+        favBtn.innerHTML = `<div class="action-circle glass ${videoData.favorite ? 'fav' : ''}"><svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></div><span class="action-label">المفضلة</span>`;
+        const favCircle = favBtn.querySelector('.action-circle');
+        favBtn.onclick = () => {
+          videoData.favorite = !videoData.favorite;
+          favCircle.classList.toggle('fav', videoData.favorite);
+          updateVideoRecord(videoData);
+          showToast(videoData.favorite ? 'أُضيف للمفضلة' : 'أُزيل من المفضلة');
+        };
+
+        const editBtn = document.createElement('button');
+        editBtn.className = 'action-item';
+        editBtn.innerHTML = `<div class="action-circle glass"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg></div><span class="action-label">تعديل</span>`;
+        editBtn.onclick = () => openCaptionModal(videoData);
+
+        const addBtn = document.createElement('button');
+        addBtn.className = 'action-item';
+        addBtn.innerHTML = `<div class="action-circle gold-bg"><svg fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg></div><span class="action-label">إضافة</span>`;
+        addBtn.onclick = () => videoInput.click();
+
+        const delBtn = document.createElement('button');
+        delBtn.className = 'action-item';
+        delBtn.innerHTML = `<div class="action-circle glass"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg></div><span class="action-label">حذف</span>`;
+        delBtn.onclick = () => { activeVideoIdForModal = videoData.id; deleteModal.classList.add('show'); };
+
+        actionsCol.append(likeBtn, favBtn, editBtn, addBtn, delBtn);
+
+        const progWrap = document.createElement('div');
+        progWrap.className = 'progress-wrap';
+        const slider = document.createElement('input');
+        slider.type = 'range'; slider.className = 'video-progress';
+        slider.min = 0; slider.max = 100; slider.value = 0; slider.step = 0.1;
+        progWrap.appendChild(slider);
+
+        const timeDisplay = infoBox.querySelector('.time-display');
+        vid.addEventListener('timeupdate', () => {
+          if (vid.duration) {
+            slider.value = (vid.currentTime / vid.duration) * 100;
+            timeDisplay.textContent = `${formatTime(vid.currentTime)} / ${formatTime(vid.duration)}`;
+          }
+        });
+        slider.addEventListener('input', () => {
+          if (vid.duration) vid.currentTime = (slider.value / 100) * vid.duration;
+        });
+
+        slide.append(vid, flash, grad, infoBox, actionsCol, progWrap);
+        feedContainer.appendChild(slide);
+      });
+
+      setupObserver();
+    }
+
+    function setupObserver() {
+      slideObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          const vid = entry.target.querySelector('video');
+          if (!vid) return;
+          if (entry.isIntersecting && entry.intersectionRatio > 0.6) {
+            const idx = Number(entry.target.dataset.index);
+            videoCounter.textContent = `${idx + 1} / ${displayedVideos.length}`;
+            vid.muted = isMuted;
+            vid.playbackRate
