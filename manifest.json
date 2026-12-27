@@ -1,0 +1,25 @@
+{
+  "background_color": "#ffffff",
+  "dir": "ltr",
+  "display": "standalone",
+  "name": "كرستيانو",
+  "orientation": "any",
+  "scope": "/",
+  "short_name": "كرستيانو",
+  "start_url": "/",
+  "theme_color": "#7f1d1d",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,&lt;svg xmlns='http://w3.org' viewBox='0 0 512 512'&gt;&lt;defs&gt;&lt;linearGradient id='g' x1='0' y1='0' x2='1' y2='1'&gt;&lt;stop offset='0%25' stop-color='%23991b1b'/&gt;&lt;stop offset='100%25' stop-color='%230a0a0a'/&gt;&lt;/linearGradient&gt;&lt;/defs&gt;&lt;rect width='512' height='512' rx='112' fill='url(%23g)'/&gt;&lt;rect x='24' y='24' width='464' height='464' rx='96' fill='none' stroke='%23d4af37' stroke-width='14'/&gt;&lt;text x='256' y='255' font-family='Arial, sans-serif' font-weight='900' font-size='170' fill='%23d4af37' text-anchor='middle' dominant-baseline='middle'&gt;CR7&lt;/text&gt;&lt;text x='256' y='390' font-family='Arial, sans-serif' font-weight='700' font-size='44' fill='%23ffffff' text-anchor='middle'&gt;كرستيانو&lt;/text&gt;&lt;/svg&gt;",
+      "type": "image/svg+xml",
+      "isSquare": false,
+      "isPng": false,
+      "isWebp": false,
+      "isJpg": false,
+      "width": 0,
+      "is512x512": false,
+      "is256x256": false,
+      "is192x192": false
+    }
+  ]
+}
